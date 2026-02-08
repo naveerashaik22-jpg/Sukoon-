@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sukoon | Quran for Every Mood</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, #1b3a4b, #0b1d26);
+        color: #f5f5f5;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .app {
+        width: 440px;
+        background: rgba(0, 0, 0, 0.45);
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.6);
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 5px;
+        color: #ffd369;
+        letter-spacing: 1px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+        color: #cfd8dc;
+        margin-bottom: 20px;
+    }
+
+    select, button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+    }
+
+    select {
+        background-color: #f5f5f5;
+    }
+
+    button {
+        background-color: #c9a24d;
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #e3b94f;
+    }
+
+    .box {
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 10px;
+        display: none;
+    }
+
+    .arabic {
+        font-size: 22px;
+        direction: rtl;
+        margin-bottom: 10px;
+        line-height: 1.8;
+    }
+
+    .english {
+        font-size: 15px;
+        color: #e0e0e0;
+    }
+
+    small {
+        display: block;
+        margin-top: 8px;
+        color: #ffd966;
+    }
+
+    footer {
+        margin-top: 20px;
+        font-size: 12px;
+        color: #b0bec5;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="app">
+    <h1>🌙 Sukoon</h1>
+    <div class="subtitle">Let the Qur'an speak to your heart</div>
+
+    <select id="mood">
+        <option value="">How are you feeling?</option>
+        <option value="sad">Sad</option>
+        <option value="anxious">Anxious</option>
+        <option value="hope">Seeking Hope</option>
+        <option value="grateful">Grateful</option>
+        <option value="lost">Feeling Lost</option>
+        <option value="tired">Emotionally Tired</option>
+    </select>
+
+    <button onclick="showVerse()">Show Guidance</button>
+
+    <div class="box" id="verseBox">
+        <div class="arabic" id="arabicText"></div>
+        <div class="english" id="englishText"></div>
+        <small id="reference"></small>
+    </div>
+
+    <div class="box" id="duaBox">
+        <h3>🤲 Dua</h3>
+        <div class="arabic">اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا</div>
+        <div class="english">O Allah, nothing is easy except what You make easy.</div>
+    </div>
+
+    <div class="box" id="dailyBox">
+        <h3>📖 Daily Verse</h3>
+        <div class="arabic" id="dailyArabic"></div>
+        <div class="english" id="dailyEnglish"></div>
+        <small id="dailyRef"></small>
+    </div>
+
+    <footer>
+        Made with ♥ by Shaik Naveera
+    </footer>
+</div>
+
+<script>
+const verses = {
+    sad: [
+        { ar: "إِنَّ مَعَ الْعُسْرِ يُسْرًا", en: "Indeed, with hardship comes ease.", ref: "94:6" },
+        { ar: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا", en: "Do not lose heart or grieve.", ref: "3:139" }
+    ],
+    anxious: [
+        { ar: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", en: "In the remembrance of Allah do hearts find rest.", ref: "13:28" },
+        { ar: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", en: "Allah is sufficient for us.", ref: "3:173" }
+    ],
+    hope: [
+        { ar: "لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ", en: "Do not despair of Allah’s mercy.", ref: "39:53" },
+        { ar: "إِنَّ اللَّهَ غَفُورٌ رَّحِيمٌ", en: "Indeed Allah is Forgiving, Merciful.", ref: "39:5" }
+    ],
+    grateful: [
+        { ar: "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ", en: "If you are grateful, I will increase you.", ref: "14:7" },
+        { ar: "فَاذْكُرُونِي أَذْكُرْكُمْ", en: "Remember Me; I will remember you.", ref: "2:152" }
+    ],
+    lost: [
+        { ar: "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ", en: "He is with you wherever you are.", ref: "57:4" },
+        { ar: "رَبِّي قَرِيبٌ مُجِيبٌ", en: "My Lord is near and responsive.", ref: "11:61" }
+    ],
+    tired: [
+        { ar: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", en: "Allah does not burden a soul beyond its capacity.", ref: "2:286" },
+        { ar: "وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الصَّابِرِينَ", en: "Allah does not waste the reward of the patient.", ref: "11:115" }
+    ]
+};
+
+function showVerse() {
+    const mood = document.getElementById("mood").value;
+    if (!mood) return;
+
+    const list = verses[mood];
+    const verse = list[Math.floor(Math.random() * list.length)];
+
+    document.getElementById("arabicText").innerText = verse.ar;
+    document.getElementById("englishText").innerText = verse.en;
+    document.getElementById("reference").innerText = "Qur'an " + verse.ref;
+
+    document.getElementById("verseBox").style.display = "block";
+    document.getElementById("duaBox").style.display = "block";
+}
+
+const dailyVerses = [].concat(...Object.values(verses));
+const today = new Date().getDate();
+const daily = dailyVerses[today % dailyVerses.length];
+
+document.getElementById("dailyArabic").innerText = daily.ar;
+document.getElementById("dailyEnglish").innerText = daily.en;
+document.getElementById("dailyRef").innerText = "Qur'an " + daily.ref;
+document.getElementById("dailyBox").style.display = "block";
+</script>
+
+</body>
+</html>
